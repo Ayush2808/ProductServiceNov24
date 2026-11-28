@@ -33,17 +33,20 @@ public class FakeStoreProductService implements ProductService{
 //        if(product != null){
 //            return product;
 //        }
-        FakeStoreProductDto fakeStoreProductDto = restTemplate.getForObject(
-                  "https://fakestoreapi.com/products/" + productId,
-                    FakeStoreProductDto.class
-                );
+
+
+//        FakeStoreProductDto fakeStoreProductDto = restTemplate.getForObject(
+//                  "https://fakestoreapi.com/products/" + productId,
+//                    FakeStoreProductDto.class
+//                );
 
 //        product = convertFakeStoreProductDtoToProduct(fakeStoreProductDto);
 //
 //        redisTemplate.opsForHash().put("PRODUCTS", "PRODUCT_" + productId, product);
 //         return convertFakeStoreProductDtoToProduct(fakeStoreProductDto);
-       String response = restTemplate.getForObject("http://localhost:9191/users/sample", String.class);
-        return convertFakeStoreProductDtoToProduct(fakeStoreProductDto);
+       String response = restTemplate.getForObject("http://userservicedec24/users/sample", String.class);
+//        return convertFakeStoreProductDtoToProduct(fakeStoreProductDto);
+        return new Product();
 
 
     }
